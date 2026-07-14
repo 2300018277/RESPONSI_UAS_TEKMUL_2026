@@ -1,0 +1,1237 @@
+/* --- PALET WARNA Pastels, Colorfull & Fun (LIGHT MODE) --- */
+:root {
+    --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 100%);
+    --glass-bg: rgba(255, 255, 255, 0.00); 
+    --game-box: #ffffff; 
+    --primary-purple: #7c3aed;
+    --accent-orange: #ff7a00;
+    --accent-pink: #f43f5e;
+    --pastel-pink: #ffdde1;
+    --text-dark: #1e293b;
+    --wa-green: #00a884;
+    --sms-blue: #1a73e8;
+    --success-green: #10b981;
+    --yellow-border: #ffde4d;
+    --blue-btn: #3b82f6;
+    --box-shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+/* --- TEMA DARK MODE (CYBER/NEON) --- */
+body.dark-mode {
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    --glass-bg: rgba(30, 41, 59, 0.00);
+    --game-box: #1e293b;
+    --primary-purple: #a78bfa;
+    --accent-orange: #fb923c;
+    --accent-pink: #fb7185;
+    --pastel-pink: #4c1d95;
+    --text-dark: #f8fafc;
+    --wa-green: #10b981;
+    --success-green: #34d399;
+    --yellow-border: #c084fc;
+    --box-shadow-color: rgba(192, 132, 252, 0.4);
+}
+
+/* --- PENGATURAN DASAR --- */
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg-gradient);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: var(--text-dark);
+    overflow: hidden;
+    transition: background 0.5s ease;
+}
+
+/* --- ANIMASI LATAR BELAKANG FULLSCREEN --- */
+.bg-animations {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Awan Empuk (Light Mode) */
+.cloud {
+    position: absolute;
+    background: #ffffff;
+    border-radius: 100px;
+    opacity: 0.8;
+    animation: cloudDriftBg linear infinite;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+}
+
+.cloud::before,
+.cloud::after {
+    content: '';
+    position: absolute;
+    background: #ffffff;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 60%;
+    height: 120%;
+    top: -50%;
+    left: 15%;
+}
+
+.cloud::after {
+    width: 50%;
+    height: 100%;
+    top: -30%;
+    right: 15%;
+}
+
+.cloud-1 {
+    width: 160px;
+    height: 50px;
+    top: 15%;
+    left: 0;
+    animation-duration: 30s;
+    animation-delay: -12s;
+}
+
+.cloud-2 {
+    width: 100px;
+    height: 35px;
+    top: 40%;
+    left: 0;
+    animation-duration: 22s;
+    animation-delay: -5s;
+    opacity: 0.6;
+}
+
+.cloud-3 {
+    width: 200px;
+    height: 60px;
+    top: 75%;
+    left: 0;
+    animation-duration: 40s;
+    animation-delay: -25s;
+    opacity: 0.7;
+}
+
+.cloud-4 {
+    width: 120px;
+    height: 40px;
+    top: 25%;
+    left: 0;
+    animation-duration: 25s;
+    animation-delay: -18s;
+    opacity: 0.5;
+}
+
+body.dark-mode .cloud {
+    display: none;
+}
+
+/* Bulan Sabit Glowing */
+.moon-decor {
+    position: absolute;
+    top: 100px;
+    right: 250px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: 15px 15px 0 0 #ffde4d;
+    filter: drop-shadow(0 0 20px rgba(255, 222, 77, 0.8));
+    animation: floatMoon 6s infinite ease-in-out;
+    display: none;
+}
+
+body.dark-mode .moon-decor {
+    display: block;
+}
+
+.stars-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+}
+
+body.dark-mode .stars-container {
+    display: block;
+}
+
+.star {
+    position: absolute;
+    background-color: #fff;
+    border-radius: 50%;
+    animation: twinkle infinite ease-in-out;
+}
+
+/* --- BINGKAI UTAMA GAME WIDGET --- */
+.game-wrapper {
+    width: 1000px;
+    height: 580px;
+    background-color: var(--glass-bg);
+    border: 6px solid var(--yellow-border);
+    border-radius: 32px;
+    box-shadow: 0 20px 50px var(--box-shadow-color);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    z-index: 10;
+    transition: all 0.5s ease;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* --- TOMBOL KONTROL ATAS --- */
+.top-controls {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 20;
+    display: flex;
+    gap: 10px;
+}
+
+.circle-btn {
+    background: var(--game-box);
+    border: 3px solid var(--yellow-border);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 20px;
+    box-shadow: 0 4px 10px var(--box-shadow-color);
+    transition: all 0.3s;
+}
+
+.circle-btn:hover {
+    transform: scale(1.1) rotate(10deg);
+}
+
+/* --- SLIDE 1: HALAMAN UTAMA (MAIN MENU) --- */
+.screen-main-menu {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    text-align: center;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 40%, transparent 100%);
+    transition: background 0.5s ease;
+}
+
+body.dark-mode .screen-main-menu {
+    background: radial-gradient(circle, rgba(30, 41, 59, 0.4) 40%, transparent 100%);
+}
+
+.main-logo {
+    font-size: 70px;
+    margin-bottom: -10px;
+    animation: bounce 2s infinite;
+}
+
+.main-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 54px;
+    color: var(--primary-purple);
+    margin: 10px 0;
+    text-shadow: 3px 3px 0px var(--yellow-border);
+    transition: all 0.5s ease;
+}
+
+body.dark-mode .main-title {
+    text-shadow: 0 0 15px var(--primary-purple);
+}
+
+.main-subtitle {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: var(--text-dark);
+    opacity: 0.8;
+}
+
+/* Input Nama Pemain */
+.name-input-box {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.name-input-box label {
+    font-weight: 900;
+    color: var(--primary-purple);
+    font-size: 15px;
+}
+
+.name-input-box input {
+    padding: 12px 20px;
+    border: 3px solid var(--yellow-border);
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    width: 240px;
+    outline: none;
+    transition: border-color 0.2s, transform 0.2s;
+    background-color: var(--game-box);
+    color: var(--text-dark);
+}
+
+.name-input-box input:focus {
+    border-color: var(--primary-purple);
+    transform: scale(1.05);
+}
+
+/* Tombol-tombol Utama */
+.btn-fun {
+    font-family: 'Fredoka One', cursive;
+    font-size: 16px;
+    padding: 14px 35px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    color: white;
+    transition: all 0.2s;
+    box-shadow: 0 6px 0px rgba(0, 0, 0, 0.15);
+    margin: 6px;
+}
+
+.btn-start {
+    background-color: var(--accent-orange);
+    box-shadow: 0 6px 0px #c2410c;
+    animation: pulseStart 2s infinite;
+}
+
+.btn-start:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0px #c2410c;
+    animation: none;
+}
+
+body.dark-mode .btn-start {
+    box-shadow: 0 0 15px var(--accent-orange), 0 6px 0px #c2410c;
+}
+
+.btn-info { background-color: var(--primary-purple); box-shadow: 0 6px 0px #5b21b6; }
+.btn-kamus { background-color: var(--success-green); box-shadow: 0 6px 0px #065f46; }
+.btn-leaderboard { background-color: var(--accent-pink); box-shadow: 0 6px 0px #be123c; }
+
+/* --- SLIDE LAINNYA --- */
+.screen-prolog,
+.screen-gameplay,
+.screen-ending {
+    width: 100%;
+    height: 100%;
+    display: none;
+    z-index: 2;
+}
+
+.screen-prolog {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+.mentor-big-avatar {
+    font-size: 90px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.speech-bubble-big {
+    background: var(--game-box);
+    border: 3px solid var(--primary-purple);
+    border-radius: 24px;
+    padding: 25px;
+    max-width: 620px;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.6;
+    margin: 20px 0 30px 0;
+}
+
+/* Panel Kiri (Handphone) */
+.left-panel {
+    width: 42%;
+    background: rgba(0, 0, 0, 0.03);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 4px dashed var(--yellow-border);
+}
+
+.phone-body {
+    width: 260px;
+    height: 480px;
+    background-color: #334155;
+    border: 8px solid #0f172a;
+    border-radius: 36px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 15px 30px var(--box-shadow-color);
+    position: relative;
+}
+
+body.dark-mode .phone-body {
+    border-color: var(--primary-purple);
+    box-shadow: 0 0 20px var(--primary-purple);
+}
+
+.phone-notch {
+    width: 60px;
+    height: 12px;
+    background: #0f172a;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0 0 8px 8px;
+    z-index: 10;
+}
+
+body.dark-mode .phone-notch {
+    background: var(--primary-purple);
+}
+
+.phone-header {
+    background-color: var(--wa-green);
+    color: white;
+    padding: 18px 10px 8px 10px;
+    font-size: 12px;
+    font-weight: 900;
+    text-align: center;
+}
+
+.phone-screen {
+    flex: 1;
+    background: #efeae2;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+body.dark-mode .phone-screen {
+    background: #1e293b;
+}
+
+.chat-bubble {
+    background-color: white;
+    color: #333;
+    padding: 10px;
+    border-radius: 0px 12px 12px 12px;
+    font-size: 11.5px;
+    max-width: 85%;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body.dark-mode .chat-bubble {
+    background-color: #334155;
+    color: white;
+}
+
+.chat-bubble.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.apk-card {
+    background-color: #e1f7d5;
+    border: 1px dashed #25d366;
+    padding: 6px;
+    margin-top: 6px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+/* Panel Kanan (Interaksi Kuis) */
+.right-panel {
+    width: 58%;
+    padding: 25px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-right: 115px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.game-title-small {
+    font-family: 'Fredoka One', cursive;
+    color: var(--primary-purple);
+    margin: 0;
+    font-size: 24px;
+}
+
+body.dark-mode .game-title-small {
+    text-shadow: 0 0 10px var(--primary-purple);
+}
+
+/* Timer & Nyawa */
+.timer-box {
+    background-color: var(--primary-purple);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 15px;
+    box-shadow: 0 4px 0px rgba(0, 0, 0, 0.2);
+}
+
+.timer-warning {
+    background-color: var(--accent-pink);
+    animation: pulse 0.5s infinite;
+}
+
+.hearts-live-box {
+    font-size: 20px;
+    display: flex;
+    gap: 4px;
+}
+
+.misi-badge {
+    background: var(--yellow-border);
+    color: #000;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 900;
+    align-self: flex-start;
+}
+
+/* Kotak Pertanyaan */
+.mentor-box {
+    display: flex;
+    align-items: center;
+    background: var(--game-box);
+    border: 2px solid var(--yellow-border);
+    padding: 10px 15px;
+    border-radius: 18px;
+    gap: 12px;
+}
+
+.mentor-icon {
+    font-size: 28px;
+    background: rgba(0, 0, 0, 0.05);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    animation: float 3s infinite ease-in-out;
+}
+
+.mentor-bubble-text {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0;
+    line-height: 1.4;
+    opacity: 0.9;
+}
+
+.question-box {
+    font-size: 14.5px;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.03);
+    padding: 12px 15px;
+    border-radius: 14px;
+    border-left: 5px solid var(--primary-purple);
+    line-height: 1.5;
+}
+
+/* Pilihan Jawaban */
+.quiz-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.option-item {
+    background: var(--game-box);
+    border: 3px solid var(--yellow-border);
+    border-radius: 16px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.circle-letter {
+    width: 32px;
+    height: 32px;
+    background-color: rgba(0, 0, 0, 0.05);
+    color: var(--text-dark);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 15px;
+    margin-right: 12px;
+    transition: transform 0.3s;
+}
+
+.option-item-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.option-item:hover {
+    border-color: var(--primary-purple);
+    transform: scale(1.02);
+}
+
+body.dark-mode .option-item:hover {
+    box-shadow: 0 0 15px var(--primary-purple);
+}
+
+.option-item:hover .circle-letter {
+    background-color: var(--primary-purple);
+    color: white;
+    transform: rotate(15deg) scale(1.1);
+}
+
+/* --- SLIDE 4: HALAMAN ENDING --- */
+.screen-ending {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.stars-rating-box {
+    font-size: 45px;
+    margin: 5px 0;
+    color: #ffde4d;
+}
+
+.score-box {
+    font-family: 'Fredoka One', cursive;
+    font-size: 26px;
+    color: var(--primary-purple);
+    margin-bottom: 10px;
+}
+
+.ending-cards-container {
+    display: flex;
+    gap: 12px;
+    margin: 15px 0 25px 0;
+}
+
+.edu-info-card {
+    background: var(--game-box);
+    border: 2px solid var(--yellow-border);
+    padding: 12px;
+    border-radius: 16px;
+    width: 220px;
+    font-size: 12px;
+    text-align: left;
+}
+
+.edu-info-card strong {
+    color: var(--accent-pink);
+    display: block;
+    margin-bottom: 4px;
+    font-family: 'Fredoka One', cursive;
+}
+
+/* --- LAYER POP-UP MODAL UMUM --- */
+.modal-blur-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(4px);
+}
+
+.popup-box {
+    background-color: var(--game-box);
+    border: 4px solid var(--primary-purple);
+    padding: 25px;
+    border-radius: 28px;
+    text-align: center;
+    width: 440px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    animation: jellyPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+body.dark-mode .popup-box {
+    box-shadow: 0 0 30px var(--primary-purple);
+}
+
+.popup-emoji {
+    font-size: 50px;
+    margin-bottom: 5px;
+}
+
+.popup-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 24px;
+    margin: 5px 0;
+    color: var(--primary-purple);
+}
+
+.popup-desc {
+    font-size: 14px;
+    color: var(--text-dark);
+    line-height: 1.5;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.cyber-edu-card {
+    background-color: rgba(0, 0, 0, 0.03);
+    border: 2px dashed var(--yellow-border);
+    border-radius: 16px;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    text-align: left;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.cyber-edu-card-title {
+    font-family: 'Fredoka One', cursive;
+    color: var(--primary-purple);
+    margin: 0 0 6px 0;
+}
+
+.cyber-edu-list {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--text-dark);
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+/* --- LEADERBOARD & POPUP PINK --- */
+#layerPopupLeaderboard {
+    z-index: 130;
+}
+
+.popup-lb-pink {
+    border-color: var(--accent-pink) !important;
+    background: var(--game-box) !important;
+}
+
+body.dark-mode .popup-lb-pink {
+    border-color: var(--accent-pink) !important;
+    box-shadow: 0 0 30px var(--accent-pink);
+}
+
+.popup-lb-pink .popup-emoji {
+    animation: float 2s infinite ease-in-out;
+    font-size: 55px;
+}
+
+.popup-lb-pink .popup-title {
+    color: var(--accent-pink) !important;
+}
+
+.leaderboard-list {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 16px;
+    padding: 10px;
+    max-height: 240px;
+    overflow-y: auto;
+    border: 2px dashed var(--accent-pink);
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.lb-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--game-box);
+    padding: 10px 15px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    font-weight: 700;
+    opacity: 0;
+    animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+}
+
+.lb-item:nth-child(1) { animation-delay: 0.1s; border-color: #ffde4d; }
+.lb-item:nth-child(2) { animation-delay: 0.2s; }
+.lb-item:nth-child(3) { animation-delay: 0.3s; }
+.lb-item:nth-child(4) { animation-delay: 0.4s; }
+.lb-item:nth-child(n+5) { animation-delay: 0.5s; }
+
+.lb-rank {
+    font-size: 14px;
+    font-family: 'Fredoka One', cursive;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--accent-pink);
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.lb-rank-1 { background: #ffde4d; color: #854d0e; transform: scale(1.15) rotate(-10deg); }
+.lb-rank-2 { background: #cbd5e1; color: #334155; }
+.lb-rank-3 { background: #fed7aa; color: #9a3412; }
+
+.lb-name {
+    flex: 1;
+    font-size: 14px;
+    color: var(--text-dark);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lb-score {
+    font-size: 14px;
+    color: var(--accent-pink);
+    font-family: 'Fredoka One', cursive;
+}
+
+.lb-empty {
+    text-align: center;
+    color: var(--accent-pink);
+    font-style: italic;
+    padding: 20px 0;
+    font-size: 14px;
+    opacity: 1 !important;
+    animation: none;
+}
+
+.leaderboard-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.leaderboard-list::-webkit-scrollbar-thumb {
+    background-color: var(--accent-pink);
+    border-radius: 10px;
+}
+
+/* --- KAMUS SIBER STYLES --- */
+.kamus-scroll-container {
+    overflow-y: auto;
+    max-height: 280px;
+    padding-right: 10px;
+    text-align: left;
+    margin-bottom: 5px;
+}
+
+.kamus-scroll-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.kamus-scroll-container::-webkit-scrollbar-thumb {
+    background-color: var(--success-green);
+    border-radius: 10px;
+}
+
+.kamus-item {
+    background: rgba(0, 0, 0, 0.02);
+    border-left: 5px solid var(--success-green);
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 8px 12px 12px 8px;
+    transition: transform 0.2s ease, background 0.2s ease;
+    opacity: 0;
+    animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+}
+
+.kamus-item:nth-child(1) { animation-delay: 0.1s; }
+.kamus-item:nth-child(2) { animation-delay: 0.2s; }
+.kamus-item:nth-child(3) { animation-delay: 0.3s; }
+.kamus-item:nth-child(n+4) { animation-delay: 0.4s; }
+
+.kamus-item:hover {
+    transform: translateX(6px);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+body.dark-mode .kamus-item:hover {
+    box-shadow: -5px 0 15px var(--success-green);
+}
+
+.kamus-term {
+    font-family: 'Fredoka One', cursive;
+    color: var(--text-dark);
+    font-size: 15px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+}
+
+.kamus-icon {
+    font-size: 20px;
+    margin-right: 8px;
+    animation: float 3s infinite ease-in-out alternate;
+}
+
+.kamus-def {
+    font-size: 13px;
+    color: var(--text-dark);
+    opacity: 0.8;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* --- TIM PENGEMBANG CARDS --- */
+.team-univ-badge {
+    background: rgba(124, 58, 237, 0.1);
+    color: var(--primary-purple);
+    font-size: 13px;
+    font-weight: 900;
+    padding: 6px 16px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 25px;
+    border: 2px dashed var(--primary-purple);
+}
+
+.team-container {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.team-card {
+    background: rgba(0, 0, 0, 0.02);
+    border: 2px dashed var(--yellow-border);
+    border-radius: 18px;
+    padding: 15px 10px;
+    flex: 1;
+    transition: all 0.4s;
+    cursor: default;
+    opacity: 0;
+    animation: popIn 0.5s forwards;
+}
+
+.team-card:nth-child(1) { animation-delay: 0.1s; }
+.team-card:nth-child(2) { animation-delay: 0.2s; }
+.team-card:nth-child(3) { animation-delay: 0.3s; }
+
+.team-card:hover {
+    transform: translateY(-15px) scale(1.05);
+    background: var(--game-box);
+    border-color: var(--primary-purple);
+    box-shadow: 0 15px 25px -5px var(--primary-purple);
+}
+
+body.dark-mode .team-card:hover {
+    box-shadow: 0 0 25px var(--primary-purple);
+}
+
+.team-avatar {
+    font-size: 40px;
+    margin-bottom: 10px;
+    transition: transform 0.4s;
+}
+
+.team-card:hover .team-avatar {
+    transform: rotate(20deg) scale(1.2);
+}
+
+.team-name {
+    font-family: 'Fredoka One', cursive;
+    font-size: 14px;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.team-role {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent-pink);
+    background: rgba(244, 63, 94, 0.1);
+    padding: 4px 8px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+#layerPopupKelompok {
+    z-index: 110;
+}
+
+#layerPopupGameOver {
+    z-index: 120;
+}
+
+/* === STYLING KHUSUS UNTUK MINI GAME TTS === */
+.screen-tts {
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+
+.tts-container {
+    background-color: var(--game-box);
+    border: 4px solid var(--primary-purple);
+    border-radius: 24px;
+    padding: 25px 35px;
+    box-shadow: 0 15px 30px var(--box-shadow-color);
+    text-align: center;
+    animation: jellyPop 0.5s forwards;
+}
+
+body.dark-mode .tts-container {
+    box-shadow: 0 0 20px var(--primary-purple);
+}
+
+.tts-layout {
+    display: flex;
+    gap: 40px;
+    margin: 15px 0 25px 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.tts-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 42px);
+    grid-template-rows: repeat(5, 42px);
+    gap: 6px;
+}
+
+.tts-cell {
+    width: 42px;
+    height: 42px;
+    border: 3px solid var(--yellow-border);
+    border-radius: 10px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 20px;
+    text-align: center;
+    text-transform: uppercase;
+    background: var(--game-box);
+    color: var(--text-dark);
+    transition: all 0.2s;
+    box-shadow: 0 4px 0px rgba(0, 0, 0, 0.05);
+}
+
+.tts-cell:focus {
+    border-color: var(--accent-pink);
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 6px 0px var(--accent-pink);
+    outline: none;
+    z-index: 5;
+}
+
+.tts-cell.correct {
+    background: var(--success-green);
+    color: white;
+    border-color: #059669;
+    box-shadow: 0 4px 0px #059669;
+}
+
+.tts-cell[readonly] {
+    background-color: rgba(124, 58, 237, 0.1);
+    color: var(--primary-purple);
+    border-color: var(--primary-purple);
+    font-weight: 900;
+    cursor: not-allowed;
+}
+
+body.dark-mode .tts-cell[readonly] {
+    background-color: #0f172a;
+    color: var(--accent-pink);
+    border-color: var(--accent-pink);
+}
+
+.tts-number {
+    position: absolute;
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--text-dark);
+    top: 2px;
+    left: 4px;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.tts-clues {
+    background: rgba(0, 0, 0, 0.03);
+    border: 2px dashed var(--yellow-border);
+    padding: 15px 20px;
+    border-radius: 16px;
+    text-align: left;
+    width: 260px;
+}
+
+.tts-clues h4 {
+    color: var(--primary-purple);
+    margin: 0 0 8px 0;
+    font-family: 'Fredoka One', cursive;
+}
+
+.tts-clues p {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 5px 0;
+    color: var(--text-dark);
+    opacity: 0.9;
+}
+
+/* === STYLING KHUSUS UNTUK MINI GAME COCOK KARTU (MEMORY) === */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 75px);
+    gap: 12px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.memory-card {
+    width: 75px;
+    height: 100px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.memory-card-inner {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+.memory-card.flipped .memory-card-inner {
+    transform: rotateY(180deg);
+}
+
+.memory-card-front,
+.memory-card-back {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid var(--yellow-border);
+    box-shadow: 0 4px 0px rgba(0, 0, 0, 0.1);
+}
+
+.memory-card-back {
+    background-color: var(--primary-purple);
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 0.1) 10px, rgba(255, 255, 255, 0.1) 20px);
+    color: white;
+    font-size: 30px;
+    font-family: 'Fredoka One', cursive;
+}
+
+.memory-card-front {
+    background-color: var(--game-box);
+    transform: rotateY(180deg);
+    font-size: 40px;
+}
+
+.memory-card.matched .memory-card-inner {
+    animation: pulse 0.5s;
+}
+
+.memory-card.matched .memory-card-front {
+    background-color: var(--success-green);
+    border-color: #059669;
+}
+
+/* --- KEYFRAMES ANIMASI --- */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes jellyPop {
+    0% { opacity: 0; transform: scale(0.7); }
+    50% { opacity: 1; transform: scale(1.05); }
+    70% { transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes cloudDriftBg {
+    from { transform: translateX(-250px); }
+    to { transform: translateX(calc(100vw + 250px)); }
+}
+
+@keyframes floatMoon {
+    0%, 100% { transform: translateY(0) rotate(-15deg); }
+    50% { transform: translateY(-15px) rotate(-15deg); }
+}
+
+@keyframes pulseStart {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.5); box-shadow: 0 0 8px #fff; }
+}

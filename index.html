@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard: Misi Aman Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onclick="cekKlikGlobal(event)">
+
+    <canvas id="confettiCanvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 200; display: none;"></canvas>
+
+    <div id="bgAnimations" class="bg-animations">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="cloud cloud-4"></div>
+        <div class="moon-decor"></div>
+        <div id="starsContainer" class="stars-container"></div>
+    </div>
+
+    <div class="game-wrapper">
+        <div class="top-controls">
+            <div class="circle-btn" id="themeToggle" onclick="toggleTheme()">🌙</div>
+            <div class="circle-btn" id="audioToggle" onclick="toggleMuteBGM()">🔊</div>
+        </div>
+
+        <!-- SLIDE 1: MAIN MENU -->
+        <div class="screen-main-menu" id="viewMainMenu">
+            <div class="main-logo">🤖🛡️</div>
+            <h1 class="main-title">CYBERGUARD</h1>
+            <div class="main-subtitle">Aplikasi Edukasi Keamanan Siber & Anti-Scam</div>
+            
+            <div class="name-input-box">
+                <label for="inputNama">Masukkan Nama Warga Digital:</label>
+                <input type="text" id="inputNama" placeholder="Ketik namamu di sini..." maxlength="15">
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 650px;">
+                <button class="btn-fun btn-start" onclick="validasiDanMulai()">Mulai Simulasi 🚀</button>
+                <button class="btn-fun" style="background-color: var(--blue-btn); box-shadow: 0 6px 0px #2563eb;" onclick="bukaTTS()">Teka-Teki Siber 🧩</button>
+                <button class="btn-fun" style="background-color: #8b5cf6; box-shadow: 0 6px 0px #6d28d9;" onclick="bukaMemory()">Memory Card 🃏</button>
+                <button class="btn-fun btn-leaderboard" onclick="bukaLeaderboard()">Papan Skor 💖</button>
+                <button class="btn-fun btn-kamus" onclick="bukaKamusSiber()">Kamus Siber 📖</button>
+                <button class="btn-fun btn-info" onclick="bukaProfilKelompok()">Tentang Kelompok 👥</button>
+            </div>
+        </div>
+
+        <!-- SLIDE MINI GAME: TEKA-TEKI SIBER -->
+        <div class="screen-tts" id="viewTTS">
+            <div class="tts-container">
+                <h2 class="game-title-small" style="font-size: 32px; margin-bottom: 5px;">TEKA-TEKI SIBER</h2>
+                <p style="font-size: 14px; color: var(--text-dark); margin-top: 0; margin-bottom: 20px; font-weight: 700;">Uji wawasan sibermu! Isi kotak dengan huruf yang benar.</p>
+                
+                <div class="tts-layout">
+                    <div class="tts-grid">
+                        <div style="grid-row: 1; grid-column: 2; position: relative;">
+                            <span class="tts-number">1</span>
+                            <input type="text" class="tts-cell" maxlength="1" data-ans="S" value="S" readonly>
+                        </div>
+                        <input type="text" class="tts-cell" maxlength="1" data-ans="C" style="grid-row: 1; grid-column: 3;">
+                        <input type="text" class="tts-cell" maxlength="1" data-ans="A" style="grid-row: 1; grid-column: 4;">
+                        <input type="text" class="tts-cell" maxlength="1" data-ans="M" style="grid-row: 1; grid-column: 5;">
+                        <input type="text" class="tts-cell" maxlength="1" data-ans="P" style="grid-row: 2; grid-column: 2;">
+                        <div style="grid-row: 3; grid-column: 1; position: relative;">
+                            <span class="tts-number">2</span>
+                            <input type="text" class="tts-cell" maxlength="1" data-ans="P" value="P" readonly>
+                        </div>
+                        <input type="text" class="tts-cell" maxlength="1" data-ans="A" style="grid-row: 3; grid-column: 2;">
+                        <input type="text" class="tts-cell" maxlength="1" data-ans="S" style="grid-row: 3; grid-column: 3;">
+                        <input type="text" class="tts-cell" maxlength="1" data-ans="S" style="grid-row: 3; grid-column: 4;">
+                        <input type="text" class="tts-cell" maxlength="1" data-ans="W" style="grid-row: 3; grid-column: 5;">
+                        <div style="grid-row: 3; grid-column: 6; position: relative;">
+                            <span class="tts-number">3</span>
+                            <input type="text" class="tts-cell" maxlength="1" data-ans="O" value="O" readonly>
+                        </div>
+                        <input type="text" class="tts-cell" maxlength="1" data-ans="R" style="grid-row: 3; grid-column: 7;">
+                        <input type="text" class="tts-cell" maxlength="1" data-ans="D" style="grid-row: 3; grid-column: 8;">
+                        <input type="text" class="tts-cell" maxlength="1" data-ans="M" style="grid-row: 4; grid-column: 2;">
+                        <input type="text" class="tts-cell" maxlength="1" data-ans="T" style="grid-row: 4; grid-column: 6;">
+                        <input type="text" class="tts-cell" maxlength="1" data-ans="P" style="grid-row: 5; grid-column: 6;">
+                    </div>
+                    <div class="tts-clues">
+                        <h4>➡️ Mendatar</h4>
+                        <p><b>1.</b> Penipuan trik jahat di dunia maya.</p>
+                        <p><b>2.</b> Kata sandi rahasia akunmu.</p>
+                        <h4 style="margin-top: 15px;">⬇️ Menurun</h4>
+                        <p><b>1.</b> Pesan sampah dikirim berantai.</p>
+                        <p><b>3.</b> Sandi privat 6 angka sekali pakai.</p>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: center;">
+                    <button class="btn-fun btn-info" style="padding: 10px 25px;" onclick="tutupTTS()">Kembali 🏠</button>
+                    <button class="btn-fun btn-start" style="padding: 10px 25px;" onclick="cekTTS()">Cek Jawaban ✔️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE MINI GAME: COCOK KARTU (MEMORY) -->
+        <div class="screen-tts" id="viewMemory">
+            <div class="tts-container">
+                <h2 class="game-title-small" style="font-size: 32px; margin-bottom: 5px;">COCOK KARTU SIBER</h2>
+                <p style="font-size: 14px; color: var(--text-dark); margin-top: 0; margin-bottom: 20px; font-weight: 700;">Cocokkan <strong style="color:var(--accent-pink);">3 gambar yang sama</strong> untuk membasmi virus!</p>
+                
+                <div class="memory-grid" id="memoryGrid">
+                    <!-- Kartu di-generate lewat Javascript -->
+                </div>
+
+                <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
+                    <button class="btn-fun btn-info" style="padding: 10px 25px;" onclick="tutupMemory()">Kembali 🏠</button>
+                    <button class="btn-fun btn-start" style="padding: 10px 25px;" onclick="initMemoryGame()">Acak Ulang 🔄</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: PROLOG MENTOR -->
+        <div class="screen-prolog" id="viewProlog">
+            <div class="mentor-big-avatar">🤖</div>
+            <div class="speech-bubble-big" id="txtSpeechProlog"></div>
+            <button class="btn-fun btn-start" onclick="gantiScreen('gameplay')">Mulai Misi Hari ☀️</button>
+        </div>
+
+        <!-- SLIDE 3: INTERFASE GAMEPLAY UTAMA -->
+        <div class="screen-gameplay" id="viewGameplay">
+            <div class="left-panel">
+                <div class="phone-body">
+                    <div class="phone-notch"></div>
+                    <div class="phone-header" id="txtPhoneHeader">WhatsApp</div>
+                    <div class="phone-screen"><div id="areaChatHP"></div></div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="header-row">
+                    <h2 class="game-title-small">CYBERGUARD</h2>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div class="timer-box" id="timerDisplay">⏳ 5s</div>
+                        <div class="hearts-live-box" id="heartsLiveContainer">❤️ ❤️ ❤️</div>
+                    </div>
+                </div>
+
+                <span class="misi-badge" id="lblMisiBadge">MISI 1</span>
+
+                <div class="mentor-box">
+                    <div class="mentor-icon">🤖</div>
+                    <div>
+                        <strong style="color: var(--primary-purple); font-size: 13px; display:block;">KAPTEN CYBERGUARD</strong>
+                        <p class="mentor-bubble-text" id="txtMentorHint"></p>
+                    </div>
+                </div>
+
+                <div class="question-box" id="txtQuestion">Soal kuis penipuan...</div>
+
+                <div class="quiz-options-list">
+                    <div class="option-item" onclick="jawabKuis('A')">
+                        <div class="circle-letter">A</div>
+                        <div class="option-item-text" id="txtOptA">Pilihan A</div>
+                    </div>
+                    <div class="option-item" onclick="jawabKuis('B')">
+                        <div class="circle-letter">B</div>
+                        <div class="option-item-text" id="txtOptB">Pilihan B</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: HALAMAN ENDING -->
+        <div class="screen-ending" id="viewEnding">
+            <div style="font-size: 50px;">🏆🎉</div>
+            <h1 class="main-title" style="color: var(--success-green); font-size: 32px; margin-bottom: 5px;">MISI SELESAI!</h1>
+            <p style="font-size: 14px; font-weight: bold; color: var(--text-dark); margin: 0 0 10px 0;" id="txtEndingCongratulation"></p>
+            
+            <div class="stars-rating-box" id="starsRatingContainer">⭐⭐⭐</div>
+            <div class="score-box" id="txtSkorAkhir">Skor: 0</div>
+            
+            <div class="ending-cards-container">
+                <div class="edu-info-card"><strong>1. Waspada Berkas .APK</strong> Jangan unduh atau instal file .apk mencurigakan dari nomor tak dikenal.</div>
+                <div class="edu-info-card"><strong>2. Periksa Link SMS</strong> Periksa keaslian URL situs perbankan, abaikan link ubah PIN dari SMS reguler.</div>
+                <div class="edu-info-card"><strong>3. Jaga Rahasia OTP</strong> Jangan pernah serahkan kode 6 digit OTP privasimu kepada siapa pun!</div>
+            </div>
+
+            <div>
+                <button class="btn-fun btn-start" onclick="resetSimulasi()">Main Lagi 🔄</button>
+                <button class="btn-fun btn-leaderboard" onclick="bukaLeaderboard()" style="font-size: 14px; padding: 14px 20px;">Papan Skor 💖</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- POP-UP MODAL HASIL MEMORY CARD -->
+    <div class="modal-blur-layer" id="layerPopupHasilMemory">
+        <div class="popup-box popup-lb-pink" style="width: 400px;">
+            <div class="popup-emoji">🧠✨</div>
+            <div class="popup-title" style="color: var(--success-green);">INGATAN SUPER!</div>
+            <div class="popup-desc">Kamu berhasil membasmi semua virus siber dengan ingatan tajammu!</div>
+            <button class="btn-fun btn-start" onclick="tutupHasilMemory()">Tutup</button>
+        </div>
+    </div>
+
+    <!-- POP-UP MODAL HASIL TTS -->
+    <div class="modal-blur-layer" id="layerPopupHasilTTS">
+        <div class="popup-box popup-lb-pink" id="boxHasilTTS" style="width: 400px;">
+            <div class="popup-emoji">🎉</div>
+            <div class="popup-title" id="titleTTS" style="color: var(--success-green);">LUAR BIASA!</div>
+            <div class="popup-desc" id="descTTS">Teka-teki siber terpecahkan! Kamu makin pintar!</div>
+            <button class="btn-fun btn-start" onclick="tutupHasilTTS()">Tutup</button>
+        </div>
+    </div>
+
+    <!-- POP-UP MODAL JAWABAN SUKSES/GAGAL KUIS UTAMA -->
+    <div class="modal-blur-layer" id="layerPopupHasil">
+        <div class="popup-box" id="frameBoxHasil">
+            <div class="popup-emoji" id="emojiHasil">🤖</div>
+            <div class="popup-title" id="titleHasil">HASIL</div>
+            <div class="popup-desc" id="descHasil">Deskripsi.</div>
+            <div class="cyber-edu-card"><h4 class="cyber-edu-card-title">💡 INFO EDUKASI SIBER</h4><ul class="cyber-edu-list" id="listEdukasiSiber"></ul></div>
+            <button class="btn-fun" id="btnAksiPopup" onclick="lanjutAlurGame()">Aksi</button>
+        </div>
+    </div>
+
+    <!-- POP-UP MODAL GAME OVER -->
+    <div class="modal-blur-layer" id="layerPopupGameOver">
+        <div class="popup-box" style="border-color: var(--accent-pink); width: 420px;">
+            <div class="popup-emoji">💀💥</div>
+            <div class="popup-title" style="color: var(--accent-pink); font-size: 28px;">GAME OVER!</div>
+            <div class="popup-desc" style="margin-bottom: 25px;">Yahhh, kamu kurang waspada! Seluruh nyawa digitalmu telah habis. Data privasimu berhasil diretas komplotan penipu siber.</div>
+            <button class="btn-fun" style="background-color: var(--accent-pink); box-shadow: 0 6px 0px #be123c;" onclick="resetSimulasi()">Coba Lagi Dari Awal 🔄</button>
+        </div>
+    </div>
+
+    <!-- LAYER MODAL: LEADERBOARD -->
+    <div class="modal-blur-layer" id="layerPopupLeaderboard">
+        <div class="popup-box popup-lb-pink" style="width: 420px;">
+            <div class="popup-emoji">🌸👑</div>
+            <div class="popup-title">PAPAN SKOR</div>
+            <div class="popup-desc" style="margin-bottom: 10px; color: var(--accent-pink);">Daftar Warga Digital Paling Waspada!</div>
+            <div class="leaderboard-list" id="leaderboardList"></div>
+            <button class="btn-fun btn-leaderboard" style="padding: 10px 30px; width: 100%; margin:0;" onclick="tutupLeaderboard()">Tutup Papan Skor</button>
+        </div>
+    </div>
+
+    <!-- LAYER MODAL: KAMUS SIBER -->
+    <div class="modal-blur-layer" id="layerPopupKamus">
+        <div class="popup-box" style="width: 550px; max-height: 520px; border-color: var(--success-green); display: flex; flex-direction: column;">
+            <div class="popup-emoji">📖</div>
+            <div class="popup-title" style="color: var(--success-green);">KAMUS SIBER MINI</div>
+            <div class="popup-desc" style="margin-bottom: 15px;">Pelajari modus penipuan siber yang sering terjadi!</div>
+            <div class="kamus-scroll-container">
+                <div class="kamus-item"><div class="kamus-term"><span class="kamus-icon">👾</span> APK Malware (Sniffer)</div><div class="kamus-def">Aplikasi mentah berbahaya disamarkan jadi file resi/foto untuk meretas SMS.</div></div>
+                <div class="kamus-item"><div class="kamus-term"><span class="kamus-icon">🎣</span> Phishing</div><div class="kamus-def">Taktik memancing lewat link palsu agar korban menyerahkan PIN/sandi.</div></div>
+                <div class="kamus-item"><div class="kamus-term"><span class="kamus-icon">🎭</span> Social Engineering</div><div class="kamus-def">Manipulasi psikologis dengan kepanikan atau iming-iming hadiah.</div></div>
+                <div class="kamus-item"><div class="kamus-term"><span class="kamus-icon">💔</span> Romance Scam</div><div class="kamus-def">Penipuan berkedok asmara memanipulasi korban lewat aplikasi kencan.</div></div>
+                <div class="kamus-item"><div class="kamus-term"><span class="kamus-icon">👻</span> Scareware</div><div class="kamus-def">Taktik pop-up "HP Anda Terkena Virus" agar korban panik.</div></div>
+                <div class="kamus-item"><div class="kamus-term"><span class="kamus-icon">🕵️</span> Man-in-the-Middle (MitM)</div><div class="kamus-def">Penyadapan diam-diam, sering terjadi saat pakai Wi-Fi publik tanpa sandi.</div></div>
+                <div class="kamus-item"><div class="kamus-term"><span class="kamus-icon">🔐</span> OTP (One-Time Password)</div><div class="kamus-def">Sandi 6 digit sekali pakai via SMS. Pantang diberikan kepada siapa pun!</div></div>
+            </div>
+            <button class="btn-fun btn-kamus" style="padding: 10px 30px; margin-top: 10px;" onclick="tutupKamusSiber()">Tutup Kamus</button>
+        </div>
+    </div>
+
+    <!-- LAYER MODAL: TENTANG KELOMPOK -->
+    <div class="modal-blur-layer" id="layerPopupKelompok">
+        <div class="popup-box" style="border-color: var(--primary-purple); width: 520px;">
+            <div class="popup-emoji">🎓✨</div>
+            <div class="popup-title" style="color: var(--primary-purple);">TIM PENGEMBANG</div>
+            <div class="team-univ-badge">Universitas Ahmad Dahlan</div>
+            <div class="team-container">
+                <div class="team-card">
+                     <div class="team-avatar">👩‍💻</div>
+                    <div class="team-name">Azmi Hani Nawra M</div>
+                    <div class="team-role">2300018277</div>
+                </div>
+                
+                <div class="team-card">
+                   <div class="team-avatar">👨‍🎨</div>
+                    <div class="team-name">Haikal Pramudya Pakusadewo</div>
+                    <div class="team-role">2300018281</div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-avatar">👩‍🎨</div>
+                    <div class="team-name">Anisa Anggraeni</div>
+                    <div class="team-role">2300018300</div>
+                </div>
+            </div>
+            <button class="btn-fun btn-info" style="padding: 12px 30px; margin-top: 25px; width: 90%;" onclick="tutupProfilKelompok()">Tutup</button>
+        </div>
+    </div>
+
+    <!-- INI ADALAH FILE AUDIO MILIKMU  -->
+    <div style="display: none;">
+        <audio id="audioUtama" src="audio/sound_utama.mp3" loop autoplay></audio>
+        <audio id="audioKlik" src="audio/tombol.mp3"></audio>
+        <audio id="audioBenar" src="audio/spring.mp3"></audio>
+        <audio id="audioSalah" src="audio/tetot.mp3"></audio>
+        <audio id="audioConfetti" src="audio/confetti.mp3"></audio>
+    </div>
+
+    <script src="data-misi.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
